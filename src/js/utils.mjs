@@ -114,12 +114,17 @@ export function alertMessage(message, scroll = true) {
 
   const alert = document.createElement('p');
   alert.classList.add('alert-message');
-  alert.textContent = message;
+  alert.innerHTML = `${message} <span>X</span>`;
+
+  alert.addEventListener('click', function (e) {
+    if (e.target.tagName === 'SPAN') {
+      const main = document.querySelector('main');
+      main.removeChild(this);
+    }
+  });
 
   const main = document.querySelector('main');
-  main.insertAdjacentElement('afterbegin', alert);
+  main.prepend(alert);
 
-  if (scroll) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  if (scroll) window.scrollTo(0, 0);
 }

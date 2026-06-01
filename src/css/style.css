@@ -328,12 +328,62 @@ main {
   }
 }
 
-  alert.style {
-    background: #ffdddd;
-    border: 1px solid #cc0000;
-    color: #cc0000;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 4px;
-  } 
-  
+.alert-message {
+  background: #ffdddd;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.alert-message span {
+  cursor: pointer;
+  margin-left: 1rem;
+  font-weight: bold;
+  color: #cc0000;
+}
+
+/* CHECKOUT */
+
+.checkout {
+  padding: 1rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.checkout fieldset {
+  border: 1px solid var(--light-grey);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.checkout legend {
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+.checkout label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: var(--small-font);
+  font-weight: bold;
+}
+
+.checkout input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--light-grey);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.order-summary {
+  background: #f9f9f9;
+  border: 1px solid var(--light-grey);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}

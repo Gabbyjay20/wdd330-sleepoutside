@@ -106,3 +106,20 @@ export async function loadHeaderFooter() {
 
   updateCartCount();
 }
+
+export function alertMessage(message, scroll = true) {
+  // remove any existing alert first
+  const existing = document.querySelector('.alert-message');
+  if (existing) existing.remove();
+
+  const alert = document.createElement('p');
+  alert.classList.add('alert-message');
+  alert.textContent = message;
+
+  const main = document.querySelector('main');
+  main.insertAdjacentElement('afterbegin', alert);
+
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}

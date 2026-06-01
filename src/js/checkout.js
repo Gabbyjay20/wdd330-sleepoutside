@@ -5,7 +5,6 @@ loadHeaderFooter();
 
 const myCheckout = new CheckoutProcess();
 
-// Initialize checkout totals
 myCheckout.init();
 
 document.querySelector('#checkoutSubmit').addEventListener('click', (e) => {
@@ -18,5 +17,5 @@ document.querySelector('#checkoutSubmit').addEventListener('click', (e) => {
     return;
   }
 
-  myCheckout.checkout();
+  myCheckout.checkout(myForm);  // <-- pass the form here
 });

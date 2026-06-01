@@ -1,4 +1,4 @@
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ExternalServices.mjs';
 import ProductList from './ProductList.mjs';
 import { loadHeaderFooter, getParam } from './utils.mjs';
 
@@ -11,8 +11,8 @@ const category = getParam('category');
 // show the category name in the page title
 document.querySelector('#category-name').textContent = category;
 
-// create a new ProductData instance (no category needed in constructor)
-const dataSource = new ProductData();
+// create a new ExternalServices instance (no category needed in constructor)
+const dataSource = new ExternalServices();
 
 // get the element where the product list will be rendered
 const listElement = document.querySelector('.product-list');

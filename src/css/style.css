@@ -327,3 +327,13 @@ main {
     grid-template-columns: 150px auto 15%;
   }
 }
+
+  alert.style {
+    background: #ffdddd;
+    border: 1px solid #cc0000;
+    color: #cc0000;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  } 
+  

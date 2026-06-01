@@ -129,5 +129,18 @@ export function alertMessage(message, scroll = true) {
   if (scroll) window.scrollTo(0, 0);
 }
 
-git
+export function showRegistrationBanner() {
+  const seen = localStorage.getItem('banner-seen');
+  if (seen) return;
+
+  const banner = document.querySelector('#register-banner');
+  if (!banner) return;
+
+  banner.classList.add('visible');
+
+  document.querySelector('#dismiss-banner')
+    .addEventListener('click', () => {
+      banner.classList.remove('visible');
+      localStorage.setItem('banner-seen', 'true');
+    });
 }

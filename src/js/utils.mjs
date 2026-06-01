@@ -128,3 +128,6 @@ export function alertMessage(message, scroll = true) {
 
   if (scroll) window.scrollTo(0, 0);
 }
+
+git
+}

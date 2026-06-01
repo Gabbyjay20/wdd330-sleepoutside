@@ -1,8 +1,10 @@
 import ExternalServices from './ExternalServices.mjs';
 import ProductList from './ProductList.mjs';
-import { loadHeaderFooter } from './utils.mjs';
+import { loadHeaderFooter, showRegistrationBanner } from './utils.mjs';
 
-loadHeaderFooter();
+loadHeaderFooter().then(() => {
+    showRegistrationBanner();
+});
 
 const dataSource = new ExternalServices();
 const listElement = document.querySelector('.product-list');

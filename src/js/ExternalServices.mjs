@@ -1,5 +1,6 @@
 // ExternalServices.mjs
 const baseURL = import.meta.env.VITE_SERVER_URL;
+console.log("BASE URL:", baseURL);
 
 async function convertToJson(res) {
   const jsonResponse = await res.json();

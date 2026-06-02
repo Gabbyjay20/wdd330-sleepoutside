@@ -421,3 +421,12 @@ main {
 .checkout-button:hover {
   background-color: var(--tertiary-color);
 }
+
+.empty-cart-message {
+  list-style: none;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--dark-grey);
+}

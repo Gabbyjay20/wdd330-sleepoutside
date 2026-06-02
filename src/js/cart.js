@@ -7,79 +7,82 @@ import {
 
 loadHeaderFooter();
 
-function renderCartContents() {
-  let cartItems = getLocalStorage('so-cart') || [];
+const cartList = document.querySelector('.product-list');
+const cartFooter = document.querySelector('.cart-footer');
 
-  if (!Array.isArray(cartItems)) {
-    cartItems = [cartItems];
-  }
+function cartItemTemplate(item, index) {
+  return `
+    <li class="cart-card divider">
+      <img
+        src="${item.Images.PrimaryMedium}"
+        alt="${item.Name}"
+        class="cart-card__image"
+      />
+
+      <h2 class="card__name">${item.Name}</h2>
+
+      <p class="cart-card__color">
+        ${item.Colors?.[0]?.ColorName || ''}
+      </p>
+
+      <p class="cart-card__quantity">qty: 1</p>
+
+      <p class="cart-card__price">$${item.FinalPrice}</p>
+
+      <button class="cart-card__remove" data-index="${index}">
+        X
+      </button>
+    </li>
+  `;
+}
+
+function renderCart() {
+  const cartItems = getLocalStorage('so-cart') || [];
+
+  cartList.innerHTML = '';
 
   if (cartItems.length === 0) {
-    document.querySelector('.product-list').innerHTML =
-      '<li>Your cart is empty.</li>';
+    cartList.innerHTML = `
+      <li class="empty-cart-message">
+        Your cart is empty.
+      </li>
+    `;
+
+    cartFooter.classList.add('hide');
+    updateCartCount();
     return;
   }
 
-  const htmlItems = cartItems.map((item) => cartItemTemplate(item));
+  cartList.innerHTML = cartItems
+    .map((item, index) => cartItemTemplate(item, index))
+    .join('');
 
-  document.querySelector('.product-list').innerHTML = htmlItems.join('');
+  const total = cartItems.reduce(
+    (sum, item) => sum + item.FinalPrice,
+    0,
+  );
 
-  const total = cartItems.reduce((sum, item) => sum + item.FinalPrice, 0);
+  document.querySelector('.cart-total').textContent =
+    `Total: $${total.toFixed(2)}`;
 
-  const cartFooter = document.querySelector('.cart-footer');
+  cartFooter.classList.remove('hide');
 
-  if (cartFooter) {
-    cartFooter.classList.remove('hide');
-  }
+  document.querySelectorAll('.cart-card__remove').forEach((button) => {
+    button.addEventListener('click', removeItem);
+  });
 
-  const cartTotal = document.querySelector('.cart-total');
-
-  if (cartTotal) {
-    cartTotal.innerHTML = `Total: $${total.toFixed(2)}`;
-  }
-}
-
-function cartItemTemplate(item) {
-  const image = item.Images?.PrimaryMedium || item.Image;
-
-  const color = item.Colors?.[0]?.ColorName || '';
-
-  return `<li class="cart-card divider">
-    <a href="#" class="cart-card__image">
-      <img src="${image}" alt="${item.Name}" />
-    </a>
-    <a href="#">
-      <h2 class="card__name">${item.Name}</h2>
-    </a>
-    <p class="cart-card__color">${color}</p>
-    <p class="cart-card__quantity">qty: 1</p>
-    <p class="cart-card__price">$${item.FinalPrice}</p>
-    <span class="cart-card__remove" data-id="${item.Id}">X</span>
-  </li>`;
-}
-
-function removeFromCart(e) {
-  if (!e.target.classList.contains('cart-card__remove')) return;
-
-  const id = e.target.dataset.id;
-  let cartItems = getLocalStorage('so-cart') || [];
-
-  if (!Array.isArray(cartItems)) {
-    cartItems = [cartItems];
-  }
-
-  const index = cartItems.findIndex((item) => item.Id === id);
-  if (index > -1) {
-    cartItems.splice(index, 1);
-  }
-
-  setLocalStorage('so-cart', cartItems);
-  renderCartContents();
   updateCartCount();
 }
 
-document
-  .querySelector('.product-list')
-  .addEventListener('click', removeFromCart);
+function removeItem(event) {
+  const itemIndex = Number(event.target.dataset.index);
+  const cartItems = getLocalStorage('so-cart') || [];
 
-renderCartContents();
+  cartItems.splice(itemIndex, 1);
+
+  setLocalStorage('so-cart', cartItems);
+
+  renderCart();
+}
+
+renderCart();

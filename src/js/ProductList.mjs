@@ -1,8 +1,15 @@
 import { renderListWithTemplate } from './utils.mjs';
 
 function productCardTemplate(product) {
+    const discount = product.SuggestedRetailPrice - product.FinalPrice;
+    const discountPercent = Math.round((discount / product.SuggestedRetailPrice) * 100);
+    const discountBadge = discount > 0
+      ? `<span class="discount-badge">${discountPercent}% off</span>`
+      : '';
+
     return `
     <li class="product-card">
+      ${discountBadge}
       <a href="/product_pages/index.html?id=${product.Id}">
         <img src="${product.Images.PrimaryMedium}" alt="${product.Name}" />
         <h3 class="card__brand">${product.Brand.Name}</h3>

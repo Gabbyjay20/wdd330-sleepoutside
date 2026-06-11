@@ -1,6 +1,7 @@
 import ExternalServices from './ExternalServices.mjs';
 import ProductList from './ProductList.mjs';
 import { loadHeaderFooter, getParam } from './utils.mjs';
+import { renderBreadcrumb } from "./breadcrumbs.mjs";
 
 // load the header and footer
 loadHeaderFooter();
@@ -21,4 +22,9 @@ const listElement = document.querySelector('.product-list');
 const myList = new ProductList(category, dataSource, listElement);
 
 // load and display the products
-myList.init();
+const products = await myList.init();
+
+renderBreadcrumb(`
+  <a href="/">Home</a> →
+  ${category} (${products.length} items)
+`);

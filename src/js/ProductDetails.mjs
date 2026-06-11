@@ -3,6 +3,7 @@ import {
   setLocalStorage,
   updateCartCount,
 } from './utils.mjs';
+import { renderBreadcrumb } from './breadcrumbs.mjs';
 
 export default class ProductDetails {
   constructor(productId, dataSource) {
@@ -14,7 +15,13 @@ export default class ProductDetails {
   async init() {
     this.product = await this.dataSource.findProductById(this.productId);
 
-    this.renderProductDetails();
+renderBreadcrumb(`
+  <a href="/product_listing.html?category=${this.product.Category}">
+    ${this.product.Category}
+  </a>
+`);
+
+this.renderProductDetails();
 
     document
       .getElementById('addToCart')

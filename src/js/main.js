@@ -1,6 +1,7 @@
 import ExternalServices from './ExternalServices.mjs';
 import ProductList from './ProductList.mjs';
 import { loadHeaderFooter, showRegistrationBanner } from './utils.mjs';
+import "./newsletter.mjs";
 
 loadHeaderFooter().then(() => {
     showRegistrationBanner();

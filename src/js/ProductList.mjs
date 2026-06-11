@@ -28,9 +28,11 @@ export default class ProductList {
     }
 
     async init() {
-        const list = await this.dataSource.getData(this.category);
-        this.renderList(list);
-    }
+    const list = await this.dataSource.getData(this.category);
+    this.renderList(list);
+
+    return list;
+}
 
     renderList(list) {
         renderListWithTemplate(productCardTemplate, this.listElement, list);

@@ -515,6 +515,20 @@ main {
   font-weight: bold;
 }
 
+.breadcrumbs {
+  max-width: 1200px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 600px) {
   #search-form {
     flex-direction: column;

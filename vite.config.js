@@ -15,6 +15,7 @@ export default defineConfig({
         success: resolve(__dirname, "src/checkout/success.html"),
         product_listing: resolve(__dirname, "src/product_listing/index.html"),
         product: resolve(__dirname, "src/product_pages/index.html"),
+        search: resolve(__dirname, "src/search/index.html"),
       },
     },
   },

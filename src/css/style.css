@@ -483,6 +483,38 @@ main {
   cursor: pointer;
 }
 
+.newsletter {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.newsletter form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.newsletter input {
+  padding: 0.75rem;
+  min-width: 250px;
+}
+
+.newsletter button {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+#newsletter-message {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
 @media (max-width: 600px) {
   #search-form {
     flex-direction: column;
